@@ -1,10 +1,24 @@
 from fastapi import APIRouter, Depends, HTTPException
 from app.models.application import JobApplication
+from app.models.application import JDParseRequest
 from sqlalchemy.orm import Session 
 from app.repository.database import get_db
 from app.repository import schemas
+from app.services.jd_parser import parse_jd_sub
 
 router = APIRouter()
+
+# important: route ordering matter in FastAPI
+# rule: specific routes must come before parametric ones 
+# FastAPI reads routes top to bottom. if ...{app_id} is before .../id, fastapi will try to match 'id' as an integrer app_id and fail
+
+# parsing raw_jd into application form
+@router.post('/applications/parse-jd')
+def parse_jd(request: JDParseRequest):
+    result = parse_jd_sub(jd_text=request.jd_text)
+    return result
+
+
 
 @router.get('/applications')
 def get_all(db: Session = Depends(get_db)):
@@ -56,7 +70,3 @@ def delete_app(app_id: int, db: Session= Depends(get_db)):
     return {"message": "Job deleted successfully", "id": app_id}
 
 
-# parsing raw_jd into
-@router.post('/applications/{parse_id}')
-def parse_jd(parse_id: int, db: Session=Depends(get_db)):
-    pass

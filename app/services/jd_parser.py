@@ -1,24 +1,32 @@
 import subprocess
 import json 
 
-def parse_jd(jd_texts: str) -> dict:
-    prompt = f"""
-      Extract the following fields from this job description and return as JSON
-        only, no extra text:
-      - company
-      - role
-      - location
-      - salary
-      - notes (a brief summary)
+def parse_jd_sub(jd_text: str) -> dict:
+    prompt = f"""Extract the following fields from this job description. Return raw JSON only — no markdown, no code blocks, no explanation.
 
-      Job description:
-      {jd_text}
-      """
+Fields to extract:
+- company
+- role
+- location
+- salary (as a string, e.g. "90k-110k", or null if not mentioned)
+- requirements (key qualifications as a short string)
+- tech_stack (comma-separated tools/languages, or null if not mentioned)
+- benefits (perks mentioned, or null)
+- notes (2-3 sentence summary of the role)
+
+Job description:
+{jd_text}"""
     result = subprocess.run(
         ['claude', '-p', prompt],
         capture_output=True,
         text=True 
     )
 
-    raw = result.stdout.strip() 
-    return json.load(raw) 
+    raw = result.stdout.strip()
+    # strip markdown code blocks if Claude wraps the response
+    if raw.startswith("```"):
+        raw = raw.split("```")[1]
+        if raw.startswith("json"):
+            raw = raw[4:]
+    raw = raw.strip()
+    return json.loads(raw)
