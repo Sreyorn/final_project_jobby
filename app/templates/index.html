@@ -201,27 +201,49 @@
       .offered     { background: rgba(181,240,61,0.15);  color: #b5f03d; }
       .rejected    { background: rgba(239,68,68,0.15);  color: #f87171; }
 
-      .card-actions {
-        display: flex;
-        gap: 0.5rem;
-        margin-top: 0.5rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid #1e2535;
+      .card-menu {
+        position: relative;
       }
-      .card-actions button {
-        background: #1e2535;
+      .card-menu-btn {
+        background: none;
         border: none;
-        padding: 0.3rem 0.8rem;
-        border-radius: 7px;
-        font-family: "Inter", sans-serif;
-        font-size: 0.75rem;
+        color: #4a5568;
         cursor: pointer;
-        color: #94a3b8;
-        transition: all 0.15s;
+        font-size: 1.1rem;
+        padding: 0.1rem 0.4rem;
+        border-radius: 6px;
+        line-height: 1;
       }
-      .card-actions button:hover { background: #2d3748; color: #fff; }
-      .card-actions .btnDelete { color: #f87171; }
-      .card-actions .btnDelete:hover { background: rgba(239,68,68,0.15); }
+      .card-menu-btn:hover { background: #1e2535; color: #fff; }
+      .card-dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #1e2535;
+        border: 1px solid #2d3748;
+        border-radius: 8px;
+        overflow: hidden;
+        z-index: 10;
+        min-width: 120px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      }
+      .card-dropdown.open { display: block; }
+      .card-dropdown button {
+        display: block;
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 0.6rem 1rem;
+        text-align: left;
+        font-family: "Inter", sans-serif;
+        font-size: 0.82rem;
+        color: #94a3b8;
+        cursor: pointer;
+      }
+      .card-dropdown button:hover { background: #2d3748; color: #fff; }
+      .card-dropdown .btnDelete { color: #f87171; }
+      .card-dropdown .btnDelete:hover { background: rgba(239,68,68,0.15); }
 
       dialog {
         border: none;
@@ -334,6 +356,51 @@
       #confirmDialog { width: 320px; }
       #confirmDialog p { margin-bottom: 1.25rem; color: #94a3b8; font-size: 0.9rem; }
       .empty { text-align: center; color: #4a5568; margin-top: 4rem; font-size: 1rem; }
+
+      /* Detail dialog */
+      #detailDialog { width: 580px; max-height: 85vh; overflow-y: auto; }
+      .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+      }
+      .detail-header h2 { font-size: 1.3rem; font-weight: 700; color: #fff; }
+      .detail-header .role { font-size: 0.9rem; color: #94a3b8; margin-top: 0.2rem; }
+      .detail-section {
+        margin-bottom: 1.25rem;
+      }
+      .detail-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #4a5568;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.4rem;
+      }
+      .detail-value {
+        font-size: 0.88rem;
+        color: #cbd5e1;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .detail-divider {
+        border: none;
+        border-top: 1px solid #1e2535;
+        margin: 1.25rem 0;
+      }
+      .detail-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+      .card { cursor: pointer; }
     </style>
   </head>
   <body>
@@ -377,15 +444,20 @@
               <h2>{{ job.company }}</h2>
               <div class="role">{{ job.role }}</div>
             </div>
-            <span class="badge {{ job.status }}">{{ job.status }}</span>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="badge {{ job.status }}">{{ job.status }}</span>
+              <div class="card-menu">
+                <button class="card-menu-btn" title="Options">···</button>
+                <div class="card-dropdown">
+                  <button class="btnEdit">Edit</button>
+                  <button class="btnDelete">Delete</button>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="location">{{ job.location }}</div>
           {% if job.salary %}<div class="salary">{{ job.salary }}</div>{% endif %}
           {% if job.notes %}<div class="notes">{{ job.notes }}</div>{% endif %}
-          <div class="card-actions">
-            <button class="btnEdit">Edit</button>
-            <button class="btnDelete">Delete</button>
-          </div>
         </div>
         {% endfor %}
         {% if not jobs %}
@@ -470,6 +542,67 @@
       </form>
     </dialog>
 
+    <dialog id="detailDialog">
+      <div class="detail-header">
+        <div>
+          <h2 id="detail-company"></h2>
+          <div class="role" id="detail-role"></div>
+        </div>
+        <span class="badge" id="detail-status"></span>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-section">
+          <div class="detail-label">Location</div>
+          <div class="detail-value" id="detail-location"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Salary</div>
+          <div class="detail-value" id="detail-salary"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Source</div>
+          <div class="detail-value" id="detail-source"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Contact</div>
+          <div class="detail-value" id="detail-contact"></div>
+        </div>
+      </div>
+
+      <hr class="detail-divider" />
+
+      <div class="detail-section" id="detail-notes-section">
+        <div class="detail-label">Notes</div>
+        <div class="detail-value" id="detail-notes"></div>
+      </div>
+
+      <div class="detail-section" id="detail-requirements-section">
+        <div class="detail-label">Requirements</div>
+        <div class="detail-value" id="detail-requirements"></div>
+      </div>
+
+      <div class="detail-section" id="detail-tech-section">
+        <div class="detail-label">Tech Stack</div>
+        <div class="detail-value" id="detail-tech"></div>
+      </div>
+
+      <div class="detail-section" id="detail-benefits-section">
+        <div class="detail-label">Benefits</div>
+        <div class="detail-value" id="detail-benefits"></div>
+      </div>
+
+      <div class="detail-section" id="detail-jd-section">
+        <div class="detail-label">Job Description</div>
+        <div class="detail-value" id="detail-jd" style="max-height:200px;overflow-y:auto;background:#0f1117;padding:0.75rem;border-radius:8px;font-size:0.82rem;"></div>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btnSubmit" id="detailEditBtn">Edit</button>
+        <button class="btnCancel" id="closeDetailDialog">Close</button>
+      </div>
+    </dialog>
+
     <dialog id="confirmDialog">
       <h2>Delete Application</h2>
       <p>Are you sure? This cannot be undone.</p>
@@ -483,7 +616,59 @@
 
     <script>
       const dialog = document.getElementById("appDialog");
+      const detailDialog = document.getElementById("detailDialog");
       const confirmDialog = document.getElementById("confirmDialog");
+
+      document.getElementById("closeDetailDialog").addEventListener("click", () => detailDialog.close());
+
+      function showDetail(job) {
+        document.getElementById("detail-company").textContent = job.company;
+        document.getElementById("detail-role").textContent = job.role;
+        const statusEl = document.getElementById("detail-status");
+        statusEl.textContent = job.status;
+        statusEl.className = `badge ${job.status}`;
+        document.getElementById("detail-location").textContent = job.location || "—";
+        document.getElementById("detail-salary").textContent = job.salary || "—";
+        document.getElementById("detail-source").textContent = job.source || "—";
+        document.getElementById("detail-contact").textContent = job.contact || "—";
+
+        const setSection = (sectionId, valueId, value) => {
+          document.getElementById(sectionId).style.display = value ? "" : "none";
+          document.getElementById(valueId).textContent = value || "";
+        };
+        setSection("detail-notes-section", "detail-notes", job.notes);
+        setSection("detail-requirements-section", "detail-requirements", job.requirements);
+        setSection("detail-tech-section", "detail-tech", job.tech_stack);
+        setSection("detail-benefits-section", "detail-benefits", job.benefits);
+        setSection("detail-jd-section", "detail-jd", job.jd_raw);
+
+        document.getElementById("detailEditBtn").onclick = () => {
+          detailDialog.close();
+          triggerEdit(job);
+        };
+        detailDialog.showModal();
+      }
+
+      function triggerEdit(job) {
+        form.company.value = job.company;
+        form.role.value = job.role;
+        form.location.value = job.location;
+        form.status.value = job.status;
+        form.salary.value = job.salary || "";
+        form.notes.value = job.notes || "";
+        form.jd_raw.value = job.jd_raw || "";
+        form.requirements.value = job.requirements || "";
+        form.tech_stack.value = job.tech_stack || "";
+        form.benefits.value = job.benefits || "";
+        form.source.value = job.source || "";
+        form.contact.value = job.contact || "";
+        formMode = "edit";
+        editingId = job.id;
+        dialogTitle.textContent = "Edit Application";
+        submitBtn.textContent = "Save";
+        document.querySelector(".form-tab[data-tab='manual']").click();
+        dialog.showModal();
+      }
       const form = document.getElementById("appForm");
       const dialogTitle = document.getElementById("dialogTitle");
       const submitBtn = document.getElementById("submitBtn");
@@ -558,7 +743,27 @@
 
       document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
 
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".card-dropdown.open").forEach(d => d.classList.remove("open"));
+      });
+
       document.getElementById("board").addEventListener("click", async (e) => {
+        // 3-dot menu button
+        if (e.target.matches(".card-menu-btn")) {
+          e.stopPropagation();
+          const dropdown = e.target.nextElementSibling;
+          document.querySelectorAll(".card-dropdown.open").forEach(d => {
+            if (d !== dropdown) d.classList.remove("open");
+          });
+          dropdown.classList.toggle("open");
+          return;
+        }
+
+        // clicks inside dropdown — stop propagation, let button handlers run below
+        if (e.target.closest(".card-dropdown")) {
+          e.stopPropagation();
+        }
+
         const card = e.target.closest(".card");
         if (!card) return;
         const id = card.dataset.id;
@@ -567,28 +772,20 @@
           pendingDeleteId = id;
           pendingDeleteCard = card;
           confirmDialog.showModal();
+          return;
         }
 
+        const res = await fetch(`/applications/${id}`);
+        const job = await res.json();
+
         if (e.target.matches(".btnEdit")) {
-          const res = await fetch(`/applications/${id}`);
-          const job = await res.json();
-          form.company.value = job.company;
-          form.role.value = job.role;
-          form.location.value = job.location;
-          form.status.value = job.status;
-          form.salary.value = job.salary || "";
-          form.notes.value = job.notes || "";
-          form.jd_raw.value = job.jd_raw || "";
-          form.requirements.value = job.requirements || "";
-          form.tech_stack.value = job.tech_stack || "";
-          form.benefits.value = job.benefits || "";
-          form.source.value = job.source || "";
-          form.contact.value = job.contact || "";
-          formMode = "edit";
-          editingId = id;
-          dialogTitle.textContent = "Edit Application";
-          submitBtn.textContent = "Save";
-          dialog.showModal();
+          triggerEdit(job);
+          return;
+        }
+
+        // only open detail if click was on the card body, not menu area
+        if (!e.target.closest(".card-menu")) {
+          showDetail(job);
         }
       });
 
