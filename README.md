@@ -1,243 +1,82 @@
-# 🚀 Mini Project 2: Smart Task Manager API
+# Jobby — Job Application Tracker
 
-## 📌 Overview
-
-In this assignment, you will build a **Task Management Backend Application** using **FastAPI**.
-
-The goal is to design and implement a clean, well-structured backend system that allows users to create, manage, and interact with tasks through a RESTful API — along with a simple frontend interface.
-
-This project is designed to reinforce your understanding of:
-
-* REST APIs
-* FastAPI
-* HTTP methods
-* Data validation
-* Testing
-* Templating & static resources
+A web app to track job applications, built with FastAPI and PostgreSQL. Users can manually enter the details of a job description or  put in just the raw job description and parse it using Claude code via subprocess in the terminal. AI will turn this raw JD into a nicely formatted job application. 
 
 ---
 
-## 🎯 Objectives
+## Features
 
-By completing this project, you should be able to:
-
-* Design and implement RESTful APIs using FastAPI
-* Handle data validation and error handling properly
-* Work with query parameters and filtering
-* Write automated tests for your API
-* Integrate backend logic with a simple frontend (HTML templates or static pages)
-* Structure your code in a clean and maintainable way
+- Add, edit, and delete job applications
+- Track status: Applied, Interviewing, Offered, Rejected
+- Filter applications by status
+- AI-powered job description parser:  paste a JD and extract fields automatically
+- Detail view for each application (requirements, tech stack, salary, notes, benefits)
 
 ---
 
-## 🧱 Project Requirements
+## Tech Stack
 
-### 1. Task Model
+- **Backend:** FastAPI, SQLAlchemy, PostgreSQL
+- **Frontend:** Jinja2 templates, vanilla JavaScript
+- **AI:** Claude CLI via subprocess
+- **Testing:** pytest, FastAPI TestClient
+- **Deployment:** Docker, Docker Compose
 
-Each task should have the following structure:
+---
 
-```json
-{
-  "id": int,
-  "title": string,
-  "description": string,
-  "status": "todo" | "in_progress" | "done",
-  "priority": "low" | "medium" | "high",
-  "tags": [string],
-  "created_at": datetime
-}
+## Running the App
+
+**Prerequisites:** Docker
+
+```bash
+git clone <your-repo-url>
+cd final_project_jobby
+docker compose up --build
 ```
 
-⚠️ Important:
+Then open: [http://localhost:8000/ui](http://localhost:8000/ui)
 
-* You must **store data in memory** (e.g., Python list or dictionary)
-* Do NOT use any database
-
----
-
-### 2. API Endpoints
-
-You must implement the following endpoints:
-
-| Method | Endpoint      | Description                  |
-| ------ | ------------- | ---------------------------- |
-| POST   | `/tasks`      | Create a new task            |
-| GET    | `/tasks`      | Get all tasks (with filters) |
-| GET    | `/tasks/{id}` | Get a single task by ID      |
-| PUT    | `/tasks/{id}` | Update a task                |
-| DELETE | `/tasks/{id}` | Delete a task                |
+> **Note:** The AI job description parser uses the Claude CLI via subprocess and requires the Claude CLI to be installed and logged in on the host machine. This feature does not work when running via Docker. All other features (CRUD, filtering, detail view) work fully in Docker.
 
 ---
 
-### 3. Filtering & Search
-
-The `/tasks` endpoint must support filtering using query parameters:
-
-Examples:
+## Project Structure
 
 ```
-/tasks?status=done
-/tasks?priority=high
-/tasks?tag=work
-/tasks?search=meeting
-```
+app/
+├── main.py               # FastAPI entry point
+├── models/               # Pydantic models
+├── repository/           # Database connection and SQLAlchemy schemas
+├── routes/               # API endpoints
+├── services/             # AI JD parser
+└── templates/            # HTML UI
 
-Requirements:
-
-* Filter by **status**
-* Filter by **priority**
-* Filter by **tag**
-* Search in **title and description**
-
----
-
-### 4. Validation & Error Handling
-
-You must:
-
-* Use **Pydantic models** for request/response validation
-* Handle errors properly, including:
-
-  * Invalid task ID
-  * Missing required fields
-  * Invalid field values
-
-Return meaningful HTTP responses and status codes.
-
----
-
-### 5. Testing
-
-You must write tests using:
-
-* `pytest`
-* FastAPI `TestClient`
-
-Minimum required tests:
-
-* Creating a task
-* Retrieving tasks
-* Handling invalid input
-
----
-
-### 6. Frontend (Static UI / Templates)
-
-Create a simple UI using:
-
-* Jinja2 templates OR
-* Static HTML + JavaScript (fetch API)
-
-Your UI must include:
-
-* A page to list all tasks
-* A form to create a new task
-
-(Optional: update/delete via UI)
-
----
-
-### 7. (Bonus) AI-Powered Task Suggestion 🤖
-
-Add an endpoint:
-
-```
-POST /tasks/suggest
-```
-
-Input:
-
-```json
-{
-  "text": "Prepare for backend exam"
-}
-```
-
-Output:
-
-```json
-{
-  "suggestions": [
-    "Study APIs",
-    "Practice FastAPI",
-    "Revise HTTP concepts"
-  ]
-}
-```
-
-You can:
-
-* Use an AI API (e.g., OpenAI), OR
-* Implement a simple rule-based mock
-
----
-
-## 📁 Project Structure (Suggested)
-
-```
-project/
-│
-├── app/
-│   ├── main.py
-│   ├── models.py
-│   ├── routes/
-│   ├── services/
-│   └── templates/
-│
-├── tests/
-│   └── test_tasks.py
-│
-├── static/
-│
-├── requirements.txt
-└── README.md
+tests/
+├── conftest.py           # Test fixtures and DB setup
+├── test_applications.py  # Integration tests
+└── test_jd_parser.py     # Unit tests
 ```
 
 ---
 
-## 🧪 Evaluation Criteria
+## API Endpoints
 
-Your project will be evaluated based on:
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/applications` | Get all applications |
+| GET | `/applications/{id}` | Get one application |
+| POST | `/applications` | Create an application |
+| PUT | `/applications/{id}` | Update an application |
+| DELETE | `/applications/{id}` | Delete an application |
+| POST | `/applications/parse-jd` | Parse a job description with AI |
+| GET | `/ui` | Web interface |
 
-* ✅ Correct implementation of API endpoints
-* ✅ Clean and maintainable code structure
-* ✅ Proper validation and error handling
-* ✅ Functionality of filtering and search
-* ✅ Quality of tests
-* ✅ Working frontend interface
-* ⭐ Bonus: AI feature
 
----
 
-## 📦 Submission Guidelines
+## AI Assistance
 
-* Push your code to a **GitHub repository**
-* Include a clear **README.md** with:
+Parts of this project were assisted by Claude in the following areas:
+- Frontend UI (`app/templates/index.html`) — layout, styling, and JavaScript were generated with AI assistance
+- Backend concepts — SQLAlchemy sessions and Docker were explained and taught through AI
+- Debugging — errors such as enum serialization, route ordering, and Docker timing issues were diagnosed with AI assistance
 
-  * Setup instructions
-  * How to run the project
-  * API documentation (basic)
-
----
-
-## ⚠️ Rules
-
-* Do NOT use a database
-* Do NOT copy code from others
-* Keep your code clean and well-structured
-* Commit regularly with meaningful messages
-
----
-
-## 💡 Tips
-
-* Start simple → then improve
-* Test your API using:
-
-  * Swagger UI (`/docs`)
-  * Postman / curl
-* Focus on **clarity over complexity**
-
----
-
-Good luck and build something awesome 🚀

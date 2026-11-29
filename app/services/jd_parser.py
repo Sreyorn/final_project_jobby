@@ -1,5 +1,6 @@
 import subprocess
-import json 
+import json
+import shutil
 
 def parse_jd_sub(jd_text: str) -> dict:
     prompt = f"""Extract the following fields from this job description. Return raw JSON only — no markdown, no code blocks, no explanation.
@@ -16,10 +17,11 @@ Fields to extract:
 
 Job description:
 {jd_text}"""
+    claude_bin = shutil.which('claude') or '/usr/bin/claude'
     result = subprocess.run(
-        ['claude', '-p', prompt],
+        [claude_bin, '-p', prompt],
         capture_output=True,
-        text=True 
+        text=True
     )
 
     raw = result.stdout.strip()

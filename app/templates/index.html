@@ -4,14 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jobby</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Frontend UI (layout, styling, and JavaScript) was generated with AI assistance from Claude -->
     <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-      ::-webkit-scrollbar { width: 6px; }
-      ::-webkit-scrollbar-track { background: #f5f7fa; }
-      ::-webkit-scrollbar-thumb { background: #DADADA; border-radius: 999px; }
-      ::-webkit-scrollbar-thumb:hover { background: #8AC6D6; }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f5f7fa;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #dadada;
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #8ac6d6;
+      }
 
       body {
         background: #f5f7fa;
@@ -24,7 +41,7 @@
       /* Sidebar */
       .sidebar {
         width: 220px;
-        background: #58ADC5;
+        background: #58adc5;
         border-right: none;
         padding: 1.5rem 1rem;
         display: flex;
@@ -41,7 +58,7 @@
         color: #fff;
       }
       .logo-icon {
-        background: #EA5B25;
+        background: #ea5b25;
         color: #fff;
         width: 28px;
         height: 28px;
@@ -55,7 +72,7 @@
       .nav-label {
         font-size: 0.7rem;
         font-weight: 600;
-        color: rgba(255,255,255,0.65);
+        color: rgba(255, 255, 255, 0.65);
         text-transform: uppercase;
         letter-spacing: 0.08em;
         padding: 0 0.5rem;
@@ -67,24 +84,28 @@
         padding: 0.55rem 0.75rem;
         border-radius: 8px;
         font-size: 0.85rem;
-        color: rgba(255,255,255,0.8);
+        color: rgba(255, 255, 255, 0.8);
         cursor: pointer;
         transition: all 0.15s;
       }
-      .nav-item.active, .nav-item:hover {
-        background: rgba(255,255,255,0.2);
+      .nav-item.active,
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.2);
         color: #fff;
       }
-      .nav-item.active { color: #fff; }
+      .nav-item.active {
+        color: #fff;
+      }
       .nav-dot {
-        width: 6px; height: 6px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
-        background: #EA5B25;
+        background: #ea5b25;
         margin-left: auto;
       }
 
       .sidebar-stats {
-        background: rgba(255,255,255,0.2);
+        background: rgba(255, 255, 255, 0.2);
         border-radius: 10px;
         padding: 1rem;
         display: flex;
@@ -96,8 +117,13 @@
         justify-content: space-between;
         font-size: 0.8rem;
       }
-      .stat-row span:first-child { color: rgba(255,255,255,0.75); }
-      .stat-row span:last-child { font-weight: 600; color: #fff; }
+      .stat-row span:first-child {
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .stat-row span:last-child {
+        font-weight: 600;
+        color: #fff;
+      }
 
       /* Main content */
       .main {
@@ -116,9 +142,13 @@
         font-weight: 700;
         color: #000000;
       }
-      .main-header p { font-size: 0.85rem; color: #5D5D5D; margin-top: 0.2rem; }
+      .main-header p {
+        font-size: 0.85rem;
+        color: #5d5d5d;
+        margin-top: 0.2rem;
+      }
       .addBtn {
-        background: #58ADC5;
+        background: #58adc5;
         color: #fff;
         border: none;
         padding: 0.6rem 1.25rem;
@@ -129,7 +159,9 @@
         cursor: pointer;
         transition: background 0.15s;
       }
-      .addBtn:hover { background: #8AC6D6; }
+      .addBtn:hover {
+        background: #8ac6d6;
+      }
 
       .status-tabs {
         display: flex;
@@ -142,16 +174,17 @@
         font-size: 0.8rem;
         font-weight: 500;
         cursor: pointer;
-        border: 1px solid #DADADA;
+        border: 1px solid #dadada;
         background: transparent;
-        color: #5D5D5D;
+        color: #5d5d5d;
         transition: all 0.15s;
         font-family: "Inter", sans-serif;
       }
-      .tab.active, .tab:hover {
-        background: #CDE6EE;
+      .tab.active,
+      .tab:hover {
+        background: #cde6ee;
         color: #000000;
-        border-color: #8AC6D6;
+        border-color: #8ac6d6;
       }
 
       .board {
@@ -160,8 +193,8 @@
         gap: 1.25rem;
       }
       .card {
-        background: #FFFFFF;
-        border: 1px solid #DADADA;
+        background: #ffffff;
+        border: 1px solid #dadada;
         border-radius: 14px;
         padding: 1.25rem;
         display: flex;
@@ -169,19 +202,35 @@
         gap: 0.6rem;
         transition: border-color 0.15s;
       }
-      .card:hover { border-color: #8AC6D6; }
+      .card:hover {
+        border-color: #8ac6d6;
+      }
       .card-top {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
       }
-      .card h2 { font-size: 0.95rem; font-weight: 600; color: #000000; }
-      .card .role { font-size: 0.82rem; color: #5D5D5D; }
-      .card .location { font-size: 0.78rem; color: #5D5D5D; }
-      .card .salary { font-size: 0.78rem; color: #58ADC5; font-weight: 500; }
+      .card h2 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #000000;
+      }
+      .card .role {
+        font-size: 0.82rem;
+        color: #5d5d5d;
+      }
+      .card .location {
+        font-size: 0.78rem;
+        color: #5d5d5d;
+      }
+      .card .salary {
+        font-size: 0.78rem;
+        color: #58adc5;
+        font-weight: 500;
+      }
       .card .notes {
         font-size: 0.78rem;
-        color: #5D5D5D;
+        color: #5d5d5d;
         line-height: 1.4;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -196,10 +245,22 @@
         font-size: 0.72rem;
         font-weight: 600;
       }
-      .applied     { background: #CDE6EE; color: #58ADC5; }
-      .interviewed { background: #DADADA; color: #5D5D5D; }
-      .offered     { background: #CDE6EE; color: #58ADC5; }
-      .rejected    { background: #F9CEBE; color: #EA5B25; }
+      .applied {
+        background: #cde6ee;
+        color: #58adc5;
+      }
+      .interviewed {
+        background: #dadada;
+        color: #5d5d5d;
+      }
+      .offered {
+        background: #cde6ee;
+        color: #58adc5;
+      }
+      .rejected {
+        background: #f9cebe;
+        color: #ea5b25;
+      }
 
       .card-menu {
         position: relative;
@@ -207,28 +268,33 @@
       .card-menu-btn {
         background: none;
         border: none;
-        color: #5D5D5D;
+        color: #5d5d5d;
         cursor: pointer;
         font-size: 1.1rem;
         padding: 0.1rem 0.4rem;
         border-radius: 6px;
         line-height: 1;
       }
-      .card-menu-btn:hover { background: #CDE6EE; color: #000000; }
+      .card-menu-btn:hover {
+        background: #cde6ee;
+        color: #000000;
+      }
       .card-dropdown {
         display: none;
         position: absolute;
         top: 100%;
         right: 0;
-        background: #FFFFFF;
-        border: 1px solid #DADADA;
+        background: #ffffff;
+        border: 1px solid #dadada;
         border-radius: 8px;
         overflow: hidden;
         z-index: 10;
         min-width: 120px;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
       }
-      .card-dropdown.open { display: block; }
+      .card-dropdown.open {
+        display: block;
+      }
       .card-dropdown button {
         display: block;
         width: 100%;
@@ -238,12 +304,19 @@
         text-align: left;
         font-family: "Inter", sans-serif;
         font-size: 0.82rem;
-        color: #5D5D5D;
+        color: #5d5d5d;
         cursor: pointer;
       }
-      .card-dropdown button:hover { background: #CDE6EE; color: #000000; }
-      .card-dropdown .btnDelete { color: #EA5B25; }
-      .card-dropdown .btnDelete:hover { background: #F9CEBE; }
+      .card-dropdown button:hover {
+        background: #cde6ee;
+        color: #000000;
+      }
+      .card-dropdown .btnDelete {
+        color: #ea5b25;
+      }
+      .card-dropdown .btnDelete:hover {
+        background: #f9cebe;
+      }
 
       dialog {
         border: none;
@@ -251,17 +324,24 @@
         padding: 1.75rem;
         width: 460px;
         max-width: 95vw;
-        background: #FFFFFF;
+        background: #ffffff;
         color: #000000;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         margin: 0;
       }
-      dialog::backdrop { background: rgba(0,0,0,0.5); }
-      dialog h2 { font-size: 1.1rem; font-weight: 700; color: #000000; margin-bottom: 1.25rem; }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+      }
+      dialog h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #000000;
+        margin-bottom: 1.25rem;
+      }
 
       .form-group {
         display: flex;
@@ -272,7 +352,7 @@
       .form-group label {
         font-size: 0.72rem;
         font-weight: 600;
-        color: #5D5D5D;
+        color: #5d5d5d;
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
@@ -280,28 +360,35 @@
       .form-group select,
       .form-group textarea {
         padding: 0.55rem 0.75rem;
-        border: 1px solid #DADADA;
+        border: 1px solid #dadada;
         border-radius: 8px;
         font-family: "Inter", sans-serif;
         font-size: 0.88rem;
-        background: #FFFFFF;
+        background: #ffffff;
         color: #000000;
       }
-      .form-group select option { background: #FFFFFF; }
-      .form-group textarea { resize: vertical; min-height: 70px; }
-      .form-group textarea.jd-area { min-height: 120px; }
+      .form-group select option {
+        background: #ffffff;
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+      .form-group textarea.jd-area {
+        min-height: 120px;
+      }
 
       .form-tabs {
         display: flex;
         gap: 0;
         margin-bottom: 1.25rem;
-        border-bottom: 1px solid #DADADA;
+        border-bottom: 1px solid #dadada;
       }
       .form-tab {
         padding: 0.5rem 1rem;
         font-size: 0.82rem;
         font-weight: 500;
-        color: #5D5D5D;
+        color: #5d5d5d;
         cursor: pointer;
         border: none;
         background: none;
@@ -309,13 +396,20 @@
         border-bottom: 2px solid transparent;
         margin-bottom: -1px;
       }
-      .form-tab.active { color: #58ADC5; border-bottom-color: #58ADC5; }
-      .tab-panel { display: none; }
-      .tab-panel.active { display: block; }
+      .form-tab.active {
+        color: #58adc5;
+        border-bottom-color: #58adc5;
+      }
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+      }
       .parseBtn {
-        background: #CDE6EE;
-        color: #58ADC5;
-        border: 1px solid #58ADC5;
+        background: #cde6ee;
+        color: #58adc5;
+        border: 1px solid #58adc5;
         padding: 0.5rem 1rem;
         border-radius: 8px;
         font-family: "Inter", sans-serif;
@@ -325,23 +419,37 @@
         width: 100%;
         margin-top: 0.75rem;
       }
-      .parseBtn:hover { background: #8AC6D6; color: #fff; }
-      .parseBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .parseBtn:hover {
+        background: #8ac6d6;
+        color: #fff;
+      }
+      .parseBtn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
 
-      .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
       .btnCancel {
-        background: #DADADA;
+        background: #dadada;
         border: none;
         padding: 0.6rem 1.2rem;
         border-radius: 8px;
         cursor: pointer;
         font-family: "Inter", sans-serif;
         font-size: 0.85rem;
-        color: #5D5D5D;
+        color: #5d5d5d;
       }
-      .btnCancel:hover { background: #c4c4c4; color: #000000; }
+      .btnCancel:hover {
+        background: #c4c4c4;
+        color: #000000;
+      }
       .btnSubmit {
-        background: #58ADC5;
+        background: #58adc5;
         color: #fff;
         border: none;
         padding: 0.6rem 1.4rem;
@@ -351,29 +459,54 @@
         font-size: 0.85rem;
         font-weight: 600;
       }
-      .btnSubmit:hover { background: #8AC6D6; }
+      .btnSubmit:hover {
+        background: #8ac6d6;
+      }
 
-      #confirmDialog { width: 320px; }
-      #confirmDialog p { margin-bottom: 1.25rem; color: #5D5D5D; font-size: 0.9rem; }
-      .empty { text-align: center; color: #5D5D5D; margin-top: 4rem; font-size: 1rem; }
+      #confirmDialog {
+        width: 320px;
+      }
+      #confirmDialog p {
+        margin-bottom: 1.25rem;
+        color: #5d5d5d;
+        font-size: 0.9rem;
+      }
+      .empty {
+        text-align: center;
+        color: #5d5d5d;
+        margin-top: 4rem;
+        font-size: 1rem;
+      }
 
       /* Detail dialog */
-      #detailDialog { width: 580px; max-height: 85vh; overflow-y: auto; }
+      #detailDialog {
+        width: 580px;
+        max-height: 85vh;
+        overflow-y: auto;
+      }
       .detail-header {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         margin-bottom: 1.5rem;
       }
-      .detail-header h2 { font-size: 1.3rem; font-weight: 700; color: #000000; }
-      .detail-header .role { font-size: 0.9rem; color: #5D5D5D; margin-top: 0.2rem; }
+      .detail-header h2 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #000000;
+      }
+      .detail-header .role {
+        font-size: 0.9rem;
+        color: #5d5d5d;
+        margin-top: 0.2rem;
+      }
       .detail-section {
         margin-bottom: 1.25rem;
       }
       .detail-label {
         font-size: 0.7rem;
         font-weight: 600;
-        color: #5D5D5D;
+        color: #5d5d5d;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         margin-bottom: 0.4rem;
@@ -392,7 +525,7 @@
       }
       .detail-divider {
         border: none;
-        border-top: 1px solid #DADADA;
+        border-top: 1px solid #dadada;
         margin: 1.25rem 0;
       }
       .detail-actions {
@@ -400,7 +533,9 @@
         gap: 0.75rem;
         margin-top: 1.5rem;
       }
-      .card { cursor: pointer; }
+      .card {
+        cursor: pointer;
+      }
     </style>
   </head>
   <body>
@@ -410,12 +545,38 @@
         Jobby
       </div>
       <div class="sidebar-stats">
-        <div class="nav-label" style="margin-bottom:0.25rem">Overview</div>
-        <div class="stat-row"><span>Total</span><span>{{ jobs | length }}</span></div>
-        <div class="stat-row"><span>Applied</span><span>{{ jobs | selectattr('status', 'equalto', 'applied') | list | length }}</span></div>
-        <div class="stat-row"><span>Interviewing</span><span>{{ jobs | selectattr('status', 'equalto', 'interviewed') | list | length }}</span></div>
-        <div class="stat-row"><span>Offered</span><span>{{ jobs | selectattr('status', 'equalto', 'offered') | list | length }}</span></div>
-        <div class="stat-row"><span>Rejected</span><span>{{ jobs | selectattr('status', 'equalto', 'rejected') | list | length }}</span></div>
+        <div class="nav-label" style="margin-bottom: 0.25rem">Overview</div>
+        <div class="stat-row">
+          <span>Total</span><span>{{ jobs | length }}</span>
+        </div>
+        <div class="stat-row">
+          <span>Applied</span
+          ><span
+            >{{ jobs | selectattr('status', 'equalto', 'applied') | list |
+            length }}</span
+          >
+        </div>
+        <div class="stat-row">
+          <span>Interviewing</span
+          ><span
+            >{{ jobs | selectattr('status', 'equalto', 'interviewed') | list |
+            length }}</span
+          >
+        </div>
+        <div class="stat-row">
+          <span>Offered</span
+          ><span
+            >{{ jobs | selectattr('status', 'equalto', 'offered') | list |
+            length }}</span
+          >
+        </div>
+        <div class="stat-row">
+          <span>Rejected</span
+          ><span
+            >{{ jobs | selectattr('status', 'equalto', 'rejected') | list |
+            length }}</span
+          >
+        </div>
       </div>
     </aside>
 
@@ -444,7 +605,7 @@
               <h2>{{ job.company }}</h2>
               <div class="role">{{ job.role }}</div>
             </div>
-            <div style="display:flex;align-items:center;gap:0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem">
               <span class="badge {{ job.status }}">{{ job.status }}</span>
               <div class="card-menu">
                 <button class="card-menu-btn" title="Options">···</button>
@@ -456,11 +617,13 @@
             </div>
           </div>
           <div class="location">{{ job.location }}</div>
-          {% if job.salary %}<div class="salary">{{ job.salary }}</div>{% endif %}
-          {% if job.notes %}<div class="notes">{{ job.notes }}</div>{% endif %}
+          {% if job.salary %}
+          <div class="salary">{{ job.salary }}</div>
+          {% endif %} {% if job.notes %}
+          <div class="notes">{{ job.notes }}</div>
+          {% endif %}
         </div>
-        {% endfor %}
-        {% if not jobs %}
+        {% endfor %} {% if not jobs %}
         <p class="empty">No applications yet. Add your first one!</p>
         {% endif %}
       </div>
@@ -469,7 +632,9 @@
     <dialog id="appDialog">
       <h2 id="dialogTitle">New Application</h2>
       <div class="form-tabs">
-        <button type="button" class="form-tab active" data-tab="manual">Manual</button>
+        <button type="button" class="form-tab active" data-tab="manual">
+          Manual
+        </button>
         <button type="button" class="form-tab" data-tab="jd">Paste JD</button>
       </div>
       <form id="appForm">
@@ -506,23 +671,42 @@
           </div>
           <div class="form-group">
             <label>Requirements</label>
-            <textarea name="requirements" placeholder="Key qualifications..."></textarea>
+            <textarea
+              name="requirements"
+              placeholder="Key qualifications..."
+            ></textarea>
           </div>
           <div class="form-group">
             <label>Tech Stack</label>
-            <input type="text" name="tech_stack" placeholder="e.g. Python, React, PostgreSQL" />
+            <input
+              type="text"
+              name="tech_stack"
+              placeholder="e.g. Python, React, PostgreSQL"
+            />
           </div>
           <div class="form-group">
             <label>Benefits</label>
-            <input type="text" name="benefits" placeholder="e.g. Health, Remote, Equity" />
+            <input
+              type="text"
+              name="benefits"
+              placeholder="e.g. Health, Remote, Equity"
+            />
           </div>
           <div class="form-group">
             <label>Source</label>
-            <input type="text" name="source" placeholder="e.g. LinkedIn, Referral" />
+            <input
+              type="text"
+              name="source"
+              placeholder="e.g. LinkedIn, Referral"
+            />
           </div>
           <div class="form-group">
             <label>Contact</label>
-            <input type="text" name="contact" placeholder="Recruiter name or email" />
+            <input
+              type="text"
+              name="contact"
+              placeholder="Recruiter name or email"
+            />
           </div>
         </div>
 
@@ -530,13 +714,21 @@
         <div class="tab-panel" id="panel-jd">
           <div class="form-group">
             <label>Job Description</label>
-            <textarea name="jd_raw" class="jd-area" placeholder="Paste the full job description here..."></textarea>
+            <textarea
+              name="jd_raw"
+              class="jd-area"
+              placeholder="Paste the full job description here..."
+            ></textarea>
           </div>
-          <button type="button" class="parseBtn" id="parseBtn">Parse with AI</button>
+          <button type="button" class="parseBtn" id="parseBtn">
+            Parse with AI
+          </button>
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btnCancel" id="closeDialog">Cancel</button>
+          <button type="button" class="btnCancel" id="closeDialog">
+            Cancel
+          </button>
           <button type="submit" class="btnSubmit" id="submitBtn">Add</button>
         </div>
       </form>
@@ -594,7 +786,19 @@
 
       <div class="detail-section" id="detail-jd-section">
         <div class="detail-label">Job Description</div>
-        <div class="detail-value" id="detail-jd" style="max-height:200px;overflow-y:auto;background:#f5f7fa;padding:0.75rem;border-radius:8px;font-size:0.82rem;border:1px solid #DADADA;"></div>
+        <div
+          class="detail-value"
+          id="detail-jd"
+          style="
+            max-height: 200px;
+            overflow-y: auto;
+            background: #f5f7fa;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            border: 1px solid #dadada;
+          "
+        ></div>
       </div>
 
       <div class="detail-actions">
@@ -609,7 +813,9 @@
       <form method="dialog">
         <div class="form-actions">
           <button class="btnCancel" value="cancel">Cancel</button>
-          <button class="btnSubmit" style="background:#EA5B25;" value="confirm">Delete</button>
+          <button class="btnSubmit" style="background: #ea5b25" value="confirm">
+            Delete
+          </button>
         </div>
       </form>
     </dialog>
@@ -619,7 +825,9 @@
       const detailDialog = document.getElementById("detailDialog");
       const confirmDialog = document.getElementById("confirmDialog");
 
-      document.getElementById("closeDetailDialog").addEventListener("click", () => detailDialog.close());
+      document
+        .getElementById("closeDetailDialog")
+        .addEventListener("click", () => detailDialog.close());
 
       function showDetail(job) {
         document.getElementById("detail-company").textContent = job.company;
@@ -627,17 +835,27 @@
         const statusEl = document.getElementById("detail-status");
         statusEl.textContent = job.status;
         statusEl.className = `badge ${job.status}`;
-        document.getElementById("detail-location").textContent = job.location || "—";
-        document.getElementById("detail-salary").textContent = job.salary || "—";
-        document.getElementById("detail-source").textContent = job.source || "—";
-        document.getElementById("detail-contact").textContent = job.contact || "—";
+        document.getElementById("detail-location").textContent =
+          job.location || "—";
+        document.getElementById("detail-salary").textContent =
+          job.salary || "—";
+        document.getElementById("detail-source").textContent =
+          job.source || "—";
+        document.getElementById("detail-contact").textContent =
+          job.contact || "—";
 
         const setSection = (sectionId, valueId, value) => {
-          document.getElementById(sectionId).style.display = value ? "" : "none";
+          document.getElementById(sectionId).style.display = value
+            ? ""
+            : "none";
           document.getElementById(valueId).textContent = value || "";
         };
         setSection("detail-notes-section", "detail-notes", job.notes);
-        setSection("detail-requirements-section", "detail-requirements", job.requirements);
+        setSection(
+          "detail-requirements-section",
+          "detail-requirements",
+          job.requirements,
+        );
         setSection("detail-tech-section", "detail-tech", job.tech_stack);
         setSection("detail-benefits-section", "detail-benefits", job.benefits);
         setSection("detail-jd-section", "detail-jd", job.jd_raw);
@@ -678,58 +896,70 @@
       let pendingDeleteId = null;
       let pendingDeleteCard = null;
 
-      document.querySelectorAll(".tab").forEach(tab => {
+      document.querySelectorAll(".tab").forEach((tab) => {
         tab.addEventListener("click", () => {
-          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.remove("active"));
           tab.classList.add("active");
           const filter = tab.dataset.filter;
-          document.querySelectorAll(".card").forEach(card => {
-            card.style.display = filter === "all" || card.dataset.status === filter ? "" : "none";
+          document.querySelectorAll(".card").forEach((card) => {
+            card.style.display =
+              filter === "all" || card.dataset.status === filter ? "" : "none";
           });
         });
       });
 
       // Form tabs
-      document.querySelectorAll(".form-tab").forEach(tab => {
+      document.querySelectorAll(".form-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
-          document.querySelectorAll(".form-tab").forEach(t => t.classList.remove("active"));
-          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          document
+            .querySelectorAll(".form-tab")
+            .forEach((t) => t.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-panel")
+            .forEach((p) => p.classList.remove("active"));
           tab.classList.add("active");
-          document.getElementById(`panel-${tab.dataset.tab}`).classList.add("active");
+          document
+            .getElementById(`panel-${tab.dataset.tab}`)
+            .classList.add("active");
         });
       });
 
       // Parse JD
-      document.getElementById("parseBtn").addEventListener("click", async () => {
-        const jdText = form.jd_raw.value.trim();
-        if (!jdText) return;
-        const btn = document.getElementById("parseBtn");
-        btn.textContent = "Parsing...";
-        btn.disabled = true;
-        try {
-          const res = await fetch("/applications/parse-jd", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ jd_text: jdText }),
-          });
-          const parsed = await res.json();
-          if (parsed.company)      form.company.value      = parsed.company;
-          if (parsed.role)         form.role.value         = parsed.role;
-          if (parsed.location)     form.location.value     = parsed.location;
-          if (parsed.salary)       form.salary.value       = parsed.salary;
-          if (parsed.notes)        form.notes.value        = parsed.notes;
-          if (parsed.requirements) form.requirements.value = parsed.requirements;
-          if (parsed.tech_stack)   form.tech_stack.value   = parsed.tech_stack;
-          if (parsed.benefits)     form.benefits.value     = parsed.benefits;
-          // switch to manual tab to show results
-          document.querySelector(".form-tab[data-tab='manual']").click();
-        } catch (e) {
-          alert("Parsing failed. Try again.");
-        } finally {
-          btn.textContent = "Parse with AI";
-          btn.disabled = false;
-        }
-      });
+      document
+        .getElementById("parseBtn")
+        .addEventListener("click", async () => {
+          const jdText = form.jd_raw.value.trim();
+          if (!jdText) return;
+          const btn = document.getElementById("parseBtn");
+          btn.textContent = "Parsing...";
+          btn.disabled = true;
+          try {
+            const res = await fetch("/applications/parse-jd", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ jd_text: jdText }),
+            });
+            const parsed = await res.json();
+            if (parsed.company) form.company.value = parsed.company;
+            if (parsed.role) form.role.value = parsed.role;
+            if (parsed.location) form.location.value = parsed.location;
+            if (parsed.salary) form.salary.value = parsed.salary;
+            if (parsed.notes) form.notes.value = parsed.notes;
+            if (parsed.requirements)
+              form.requirements.value = parsed.requirements;
+            if (parsed.tech_stack) form.tech_stack.value = parsed.tech_stack;
+            if (parsed.benefits) form.benefits.value = parsed.benefits;
+            // switch to manual tab to show results
+            document.querySelector(".form-tab[data-tab='manual']").click();
+          } catch (e) {
+            alert("Parsing failed. Try again.");
+          } finally {
+            btn.textContent = "Parse with AI";
+            btn.disabled = false;
+          }
+        });
 
       document.getElementById("openAddDialog").addEventListener("click", () => {
         formMode = "create";
@@ -741,10 +971,14 @@
         dialog.showModal();
       });
 
-      document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+      document
+        .getElementById("closeDialog")
+        .addEventListener("click", () => dialog.close());
 
       document.addEventListener("click", () => {
-        document.querySelectorAll(".card-dropdown.open").forEach(d => d.classList.remove("open"));
+        document
+          .querySelectorAll(".card-dropdown.open")
+          .forEach((d) => d.classList.remove("open"));
       });
 
       document.getElementById("board").addEventListener("click", async (e) => {
@@ -752,7 +986,7 @@
         if (e.target.matches(".card-menu-btn")) {
           e.stopPropagation();
           const dropdown = e.target.nextElementSibling;
-          document.querySelectorAll(".card-dropdown.open").forEach(d => {
+          document.querySelectorAll(".card-dropdown.open").forEach((d) => {
             if (d !== dropdown) d.classList.remove("open");
           });
           dropdown.classList.toggle("open");
