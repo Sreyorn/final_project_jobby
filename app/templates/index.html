@@ -3,573 +3,831 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tasks Management - Orn</title>
-    <!-- style -->
+    <title>Jobby</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      .sticky {
-        width: 200px;
-        background: #fef08a;
-        padding: 1rem;
-        box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
-        transform: rotate(-2deg);
-        margin: 2rem;
-        font-family: "Inter";
-        position: relative;
-        /* display: flex; */
-      }
-      .sticky.pinned {
-        order: -1;
-      }
-      .sticky.pinned::before {
-        content: "";
-        position: absolute;
-        top: -22px;
-        left: 50%;
-        transform: translateX(-60%) rotate(-20deg);
-        width: 16px;
-        height: 16px;
-        background: radial-gradient(circle at 35% 35%, #ff8080, #c0392b);
-        border-radius: 50%;
-        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
-        z-index: 2;
-      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
 
-      .sticky.pinned::after {
-        content: "";
-        position: absolute;
-        top: -14px;
-        left: 50%;
-        transform: translateX(-50%) rotate(20deg);
-        transform-origin: center top;
-        width: 8px;
-        height: 22px;
-        background: linear-gradient(to bottom, #d0d0d0, #888);
-        clip-path: polygon(30% 0%, 70% 0%, 50% 100%);
-        z-index: 1;
-      }
-      .note-actions {
-        display: flex;
-        gap: 0.4rem;
-        margin-top: 0.75rem;
-        padding-top: 0.5rem;
-        border-top: 1px solid rgba(0, 0, 0, 0.1);
-      }
-      .note-actions button {
-        background: none;
-        border: none;
-        font-size: 0.75rem;
-        cursor: pointer;
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
-        opacity: 0.55;
-        font-family: "Inter";
-      }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #f5f7fa; }
+      ::-webkit-scrollbar-thumb { background: #DADADA; border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #8AC6D6; }
 
-      .note-actions button:hover {
-        opacity: 1;
-        background: rgba(0, 0, 0, 0.08);
-      }
-      .sticky:nth-child(even) {
-        transform: rotate(2deg);
-      }
-      .sticky:nth-child(odd) {
-        transform: rotate(-1deg);
-      }
-      .board {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2rem;
-        padding: 2rem;
-        align-items: flex-start;
-      }
-      .priority-high {
-        background: #eb8484;
-      }
-      .priority-medium {
-        background: #beba96;
-      }
-      .priority-low {
-        background: #d1fae5;
-      }
-      .tag {
-        background: rgba(0, 0, 0, 0.1);
-        padding: 0.2rem 0.6rem;
-        border-radius: 999px;
-        font-size: 0.8rem;
-      }
       body {
-        background: #f5f0e8;
-        padding: 2rem;
-        font-family: "Inter";
+        background: #f5f7fa;
+        font-family: "Inter", sans-serif;
+        color: #000000;
+        display: flex;
+        min-height: 100vh;
       }
-      h1 {
-        font-size: 2.5rem;
-        margin-bottom: 2rem;
-        color: #333;
+
+      /* Sidebar */
+      .sidebar {
+        width: 220px;
+        background: #58ADC5;
+        border-right: none;
+        padding: 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        flex-shrink: 0;
       }
-      .badge {
-        padding: 0.2rem 0.7rem;
-        border-radius: 999px;
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .logo-icon {
+        background: #EA5B25;
+        color: #fff;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+      .nav-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: rgba(255,255,255,0.65);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 0 0.5rem;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        color: rgba(255,255,255,0.8);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .nav-item.active, .nav-item:hover {
+        background: rgba(255,255,255,0.2);
+        color: #fff;
+      }
+      .nav-item.active { color: #fff; }
+      .nav-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: #EA5B25;
+        margin-left: auto;
+      }
+
+      .sidebar-stats {
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
         font-size: 0.8rem;
       }
-      .todo {
-        background: #83dcd0;
+      .stat-row span:first-child { color: rgba(255,255,255,0.75); }
+      .stat-row span:last-child { font-weight: 600; color: #fff; }
+
+      /* Main content */
+      .main {
+        flex: 1;
+        padding: 2rem;
+        overflow-y: auto;
       }
-      .done {
-        background: #4eae70;
-      }
-      .in_progress {
-        background: #cea16e;
-      }
-      .addTaskBtn {
-        border-color: #e3c341;
-        padding: 0.8rem 1.8rem;
-        border-radius: 12px;
-        background: rgb(230, 204, 133);
-      }
-      .page-header {
-        position: relative;
+      .main-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        margin-bottom: 2rem;
       }
-      h1 {
-        flex: 1;
-        text-align: center;
-        color: #c9a908;
+      .main-header h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #000000;
       }
-      #taskForm {
-        background: rgb(246, 203, 88);
-        padding: 1.5rem;
-        border-radius: 12px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      .main-header p { font-size: 0.85rem; color: #5D5D5D; margin-top: 0.2rem; }
+      .addBtn {
+        background: #58ADC5;
+        color: #fff;
+        border: none;
+        padding: 0.6rem 1.25rem;
+        border-radius: 9px;
+        font-family: "Inter", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .addBtn:hover { background: #8AC6D6; }
+
+      .status-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .tab {
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid #DADADA;
+        background: transparent;
+        color: #5D5D5D;
+        transition: all 0.15s;
+        font-family: "Inter", sans-serif;
+      }
+      .tab.active, .tab:hover {
+        background: #CDE6EE;
+        color: #000000;
+        border-color: #8AC6D6;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.25rem;
+      }
+      .card {
+        background: #FFFFFF;
+        border: 1px solid #DADADA;
+        border-radius: 14px;
+        padding: 1.25rem;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-        max-width: 400px;
-        margin: 1rem 2rem;
+        gap: 0.6rem;
+        transition: border-color 0.15s;
       }
-      #taskForm label {
+      .card:hover { border-color: #8AC6D6; }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .card h2 { font-size: 0.95rem; font-weight: 600; color: #000000; }
+      .card .role { font-size: 0.82rem; color: #5D5D5D; }
+      .card .location { font-size: 0.78rem; color: #5D5D5D; }
+      .card .salary { font-size: 0.78rem; color: #58ADC5; font-weight: 500; }
+      .card .notes {
+        font-size: 0.78rem;
+        color: #5D5D5D;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+      .applied     { background: #CDE6EE; color: #58ADC5; }
+      .interviewed { background: #DADADA; color: #5D5D5D; }
+      .offered     { background: #CDE6EE; color: #58ADC5; }
+      .rejected    { background: #F9CEBE; color: #EA5B25; }
+
+      .card-menu {
+        position: relative;
+      }
+      .card-menu-btn {
+        background: none;
+        border: none;
+        color: #5D5D5D;
+        cursor: pointer;
+        font-size: 1.1rem;
+        padding: 0.1rem 0.4rem;
+        border-radius: 6px;
+        line-height: 1;
+      }
+      .card-menu-btn:hover { background: #CDE6EE; color: #000000; }
+      .card-dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #FFFFFF;
+        border: 1px solid #DADADA;
+        border-radius: 8px;
+        overflow: hidden;
+        z-index: 10;
+        min-width: 120px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      }
+      .card-dropdown.open { display: block; }
+      .card-dropdown button {
+        display: block;
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 0.6rem 1rem;
+        text-align: left;
+        font-family: "Inter", sans-serif;
+        font-size: 0.82rem;
+        color: #5D5D5D;
+        cursor: pointer;
+      }
+      .card-dropdown button:hover { background: #CDE6EE; color: #000000; }
+      .card-dropdown .btnDelete { color: #EA5B25; }
+      .card-dropdown .btnDelete:hover { background: #F9CEBE; }
+
+      dialog {
+        border: none;
+        border-radius: 16px;
+        padding: 1.75rem;
+        width: 460px;
+        max-width: 95vw;
+        background: #FFFFFF;
+        color: #000000;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        margin: 0;
+      }
+      dialog::backdrop { background: rgba(0,0,0,0.5); }
+      dialog h2 { font-size: 1.1rem; font-weight: 700; color: #000000; margin-bottom: 1.25rem; }
+
+      .form-group {
         display: flex;
         flex-direction: column;
         gap: 0.3rem;
-        font-size: 0.9rem;
+        margin-bottom: 0.85rem;
+      }
+      .form-group label {
+        font-size: 0.72rem;
         font-weight: 600;
-        color: #555;
+        color: #5D5D5D;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
       }
-      #taskForm input,
-      #taskForm textarea,
-      #taskForm select {
-        padding: 0.5rem 0.75rem;
-        border: 1px solid #ddd;
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 0.55rem 0.75rem;
+        border: 1px solid #DADADA;
         border-radius: 8px;
-        font-family: "Inter";
-        font-size: 0.95rem;
-        background: rgb(245, 226, 171);
+        font-family: "Inter", sans-serif;
+        font-size: 0.88rem;
+        background: #FFFFFF;
+        color: #000000;
       }
-      #taskForm textarea {
-        resize: vertical;
-        min-width: 80px;
+      .form-group select option { background: #FFFFFF; }
+      .form-group textarea { resize: vertical; min-height: 70px; }
+      .form-group textarea.jd-area { min-height: 120px; }
+
+      .form-tabs {
+        display: flex;
+        gap: 0;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid #DADADA;
       }
-      #taskForm button[type="submit"] {
-        background: #edd190;
-        /* color: white; */
-        border-color: black;
-        padding: 0.6rem 1.7rem;
-        border-radius: 8px;
+      .form-tab {
+        padding: 0.5rem 1rem;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: #5D5D5D;
         cursor: pointer;
-        align-self: flex-start;
-      }
-      #taskDialog {
-        background: rgb(233, 174, 9);
-        border-color: black;
-        border-radius: 12px;
-        padding: 1.5rem;
-        max-width: 420px;
-        width: 90%;
-      }
-      #taskDialog::backdrop {
-        background: rgba(0, 0, 0, 0.7);
-      }
-      #closeBtn {
-        position: absolute;
-        top: 0.75rem;
-        right: 0.75rem;
+        border: none;
         background: none;
-        border: none;
-        font-size: 1.2rem;
+        font-family: "Inter", sans-serif;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+      }
+      .form-tab.active { color: #58ADC5; border-bottom-color: #58ADC5; }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+      .parseBtn {
+        background: #CDE6EE;
+        color: #58ADC5;
+        border: 1px solid #58ADC5;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-family: "Inter", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
         cursor: pointer;
-        color: #888;
+        width: 100%;
+        margin-top: 0.75rem;
       }
-      #taskForm {
-        margin: 0;
-      }
-      #dialogTitle {
-        margin: 1.5rem;
-      }
+      .parseBtn:hover { background: #8AC6D6; color: #fff; }
+      .parseBtn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-      /* search bar */
-      .search-bar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.75rem;
-        padding: 0 2rem 1rem 2rem;
-      }
-      .search-bar input,
-      .search-bar select {
-        padding: 0.5rem 0.75rem;
-        border: 1px solid #ddd;
-        font-size: 0.9rem;
-        font-family: "Inter";
-        background: white;
-        border-color: #cea16e;
-        border-radius: 12px;
-      }
-      .search-bar input {
-        flex: 1; /* takes all remaining space*/
-        max-width: 300px;
-        border-color: #cea16e;
-        border-radius: 12px;
-      }
-      .search-bar input:focus {
-        outline: none;
-        border-color: #e1d259;
-        box-shadow: 0 0 0 3px rgba(255, 210, 89, 0.3);
-      }
-
-      /* delete dialog */
-      #confirmDialog {
-        background: rgb(233, 174, 9);
-        border-color: black;
-        border-radius: 12px;
-        padding: 1.5rem;
-        max-width: 340px;
-        width: 90%;
-      }
-      #confirmDialog::backdrop {
-        background: rgba(0, 0, 0, 0.7);
-      }
-      #confirmDialog p {
-        margin: 0 0 1.25rem 0;
-        font-size: 0.95rem;
-        color: #444;
-        line-height: 1.5;
-      }
-      #confirmDialog form {
-        display: flex;
-        gap: 0.6rem;
-        justify-content: flex-end;
-      }
-      #confirmDialog button {
-        padding: 0.5rem 1.1rem;
+      .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
+      .btnCancel {
+        background: #DADADA;
         border: none;
+        padding: 0.6rem 1.2rem;
         border-radius: 8px;
         cursor: pointer;
-        font-family: "Inter";
-        font-size: 0.9rem;
+        font-family: "Inter", sans-serif;
+        font-size: 0.85rem;
+        color: #5D5D5D;
       }
-      /* #confirmDialog button[value="cancel"] {
-      } */
-      /* #confirmDialog button[value="cancel"]:hover {
-      } */
-      .cancelBtn {
-        background: #eee;
-        color: #555;
+      .btnCancel:hover { background: #c4c4c4; color: #000000; }
+      .btnSubmit {
+        background: #58ADC5;
+        color: #fff;
+        border: none;
+        padding: 0.6rem 1.4rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
       }
-      .cancelBtn:hover {
-        background: #ddd;
-      }
-      .deleteBtn {
-        background: #e63946;
-        color: white;
-      }
-      .deleteBtn:hover {
-        background: #c1121f;
-      }
-    </style>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+      .btnSubmit:hover { background: #8AC6D6; }
 
+      #confirmDialog { width: 320px; }
+      #confirmDialog p { margin-bottom: 1.25rem; color: #5D5D5D; font-size: 0.9rem; }
+      .empty { text-align: center; color: #5D5D5D; margin-top: 4rem; font-size: 1rem; }
+
+      /* Detail dialog */
+      #detailDialog { width: 580px; max-height: 85vh; overflow-y: auto; }
+      .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+      }
+      .detail-header h2 { font-size: 1.3rem; font-weight: 700; color: #000000; }
+      .detail-header .role { font-size: 0.9rem; color: #5D5D5D; margin-top: 0.2rem; }
+      .detail-section {
+        margin-bottom: 1.25rem;
+      }
+      .detail-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #5D5D5D;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.4rem;
+      }
+      .detail-value {
+        font-size: 0.88rem;
+        color: #000000;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .detail-divider {
+        border: none;
+        border-top: 1px solid #DADADA;
+        margin: 1.25rem 0;
+      }
+      .detail-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+      .card { cursor: pointer; }
+    </style>
+  </head>
   <body>
-    <header class="page-header">
-      <h1 style="align-items: center">Your Tasks</h1>
-      <button type="button" class="addTaskBtn">+ Add Task</button>
-    </header>
-    <dialog id="taskDialog">
-      <button type="button" id="closeBtn">X</button>
-      <h2 id="dialogTitle">New Task</h2>
-      <form id="taskForm">
-        <label for="title">
-          Title
-          <input type="text" name="title" required />
-        </label>
-        <label for="description">
-          Description
-          <textarea name="description" id="description"></textarea>
-        </label>
-        <label for="status">
-          Status
-          <select name="status" id="status">
-            <option value="todo">To do</option>
-            <option value="in_progress">In Progress</option>
-            <option value="done">Done</option>
-          </select>
-        </label>
-        <label for="priority">
-          Priority
-          <select name="priority" id="priority">
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-          </select>
-        </label>
-        <label for="tags">
-          Tags(,)
-          <input type="text" name="tags" />
-        </label>
-        <button type="submit">Add</button>
-      </form>
-    </dialog>
-    <dialog id="confirmDialog">
-      <p>Delete this task?</p>
-      <form method="dialog">
-        <button class="cancelBtn" value="cancel">Cancel</button>
-        <button class="deleteBtn" value="confirm">Delete</button>
-      </form>
-    </dialog>
-    <!-- search -->
-    <div class="search-bar">
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="looking for a note? type in!"
-      />
-      <select name="" id="filterStatus">
-        <option value="">All status</option>
-        <option value="todo">To do</option>
-        <option value="in_progress">In progress</option>
-        <option value="done">Done</option>
-      </select>
-      <select name="" id="filterPriority">
-        <option value="">All priority</option>
-        <option value="high">High</option>
-        <option value="medium">Medium</option>
-        <option value="low">Low</option>
-      </select>
-    </div>
-    <div class="board">
-      {% for task in tasks.values() %}
-      <div
-        class="sticky {% if task.pinned %}pinned{% endif %}"
-        data-task-id="{{ task.id }}"
-        data-status="{{task.status}}"
-        data-priority="{{task.priority}}"
-      >
-        <h2>{{task.title}}</h2>
-        <p>{{task.description}}</p>
-        <span class="badge {{task.status}}">{{task.status}}</span>
-        <span class="badge priority-{{task.priority}}"> {{task.priority}}</span>
-        <p>
-          <strong>Date: </strong> {{task.created_at.strftime("%b %d, %Y") }}
-        </p>
-        <div class="tags">
-          {% for tag in task.tags %}
-          <span class="tag">#{{tag}}</span>
-          {% endfor %}
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">JB</div>
+        Jobby
+      </div>
+      <div class="sidebar-stats">
+        <div class="nav-label" style="margin-bottom:0.25rem">Overview</div>
+        <div class="stat-row"><span>Total</span><span>{{ jobs | length }}</span></div>
+        <div class="stat-row"><span>Applied</span><span>{{ jobs | selectattr('status', 'equalto', 'applied') | list | length }}</span></div>
+        <div class="stat-row"><span>Interviewing</span><span>{{ jobs | selectattr('status', 'equalto', 'interviewed') | list | length }}</span></div>
+        <div class="stat-row"><span>Offered</span><span>{{ jobs | selectattr('status', 'equalto', 'offered') | list | length }}</span></div>
+        <div class="stat-row"><span>Rejected</span><span>{{ jobs | selectattr('status', 'equalto', 'rejected') | list | length }}</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="main-header">
+        <div>
+          <h1>My Applications</h1>
+          <p>Track your job search progress</p>
         </div>
-        <div class="note-actions">
-          <button class="btnPin">
-            {% if task.pinned %}Unpin{% else %}Pin{% endif %}
-          </button>
-          <button class="btnEdit">Edit</button>
-          <button class="btnDelete">Delete</button>
+        <button class="addBtn" id="openAddDialog">+ Add Application</button>
+      </div>
+
+      <div class="status-tabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="applied">Applied</button>
+        <button class="tab" data-filter="interviewed">Interviewing</button>
+        <button class="tab" data-filter="offered">Offered</button>
+        <button class="tab" data-filter="rejected">Rejected</button>
+      </div>
+
+      <div class="board" id="board">
+        {% for job in jobs %}
+        <div class="card" data-id="{{ job.id }}" data-status="{{ job.status }}">
+          <div class="card-top">
+            <div>
+              <h2>{{ job.company }}</h2>
+              <div class="role">{{ job.role }}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="badge {{ job.status }}">{{ job.status }}</span>
+              <div class="card-menu">
+                <button class="card-menu-btn" title="Options">···</button>
+                <div class="card-dropdown">
+                  <button class="btnEdit">Edit</button>
+                  <button class="btnDelete">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="location">{{ job.location }}</div>
+          {% if job.salary %}<div class="salary">{{ job.salary }}</div>{% endif %}
+          {% if job.notes %}<div class="notes">{{ job.notes }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        {% if not jobs %}
+        <p class="empty">No applications yet. Add your first one!</p>
+        {% endif %}
+      </div>
+    </main>
+
+    <dialog id="appDialog">
+      <h2 id="dialogTitle">New Application</h2>
+      <div class="form-tabs">
+        <button type="button" class="form-tab active" data-tab="manual">Manual</button>
+        <button type="button" class="form-tab" data-tab="jd">Paste JD</button>
+      </div>
+      <form id="appForm">
+        <!-- Manual tab -->
+        <div class="tab-panel active" id="panel-manual">
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" name="company" />
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <input type="text" name="role" />
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location" />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select name="status">
+              <option value="applied">Applied</option>
+              <option value="interviewed">Interviewing</option>
+              <option value="offered">Offered</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Salary</label>
+            <input type="text" name="salary" placeholder="e.g. 90k-110k" />
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea name="notes"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Requirements</label>
+            <textarea name="requirements" placeholder="Key qualifications..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Tech Stack</label>
+            <input type="text" name="tech_stack" placeholder="e.g. Python, React, PostgreSQL" />
+          </div>
+          <div class="form-group">
+            <label>Benefits</label>
+            <input type="text" name="benefits" placeholder="e.g. Health, Remote, Equity" />
+          </div>
+          <div class="form-group">
+            <label>Source</label>
+            <input type="text" name="source" placeholder="e.g. LinkedIn, Referral" />
+          </div>
+          <div class="form-group">
+            <label>Contact</label>
+            <input type="text" name="contact" placeholder="Recruiter name or email" />
+          </div>
+        </div>
+
+        <!-- JD tab -->
+        <div class="tab-panel" id="panel-jd">
+          <div class="form-group">
+            <label>Job Description</label>
+            <textarea name="jd_raw" class="jd-area" placeholder="Paste the full job description here..."></textarea>
+          </div>
+          <button type="button" class="parseBtn" id="parseBtn">Parse with AI</button>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btnCancel" id="closeDialog">Cancel</button>
+          <button type="submit" class="btnSubmit" id="submitBtn">Add</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="detailDialog">
+      <div class="detail-header">
+        <div>
+          <h2 id="detail-company"></h2>
+          <div class="role" id="detail-role"></div>
+        </div>
+        <span class="badge" id="detail-status"></span>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-section">
+          <div class="detail-label">Location</div>
+          <div class="detail-value" id="detail-location"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Salary</div>
+          <div class="detail-value" id="detail-salary"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Source</div>
+          <div class="detail-value" id="detail-source"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Contact</div>
+          <div class="detail-value" id="detail-contact"></div>
         </div>
       </div>
-      {% endfor %}
-    </div>
+
+      <hr class="detail-divider" />
+
+      <div class="detail-section" id="detail-notes-section">
+        <div class="detail-label">Notes</div>
+        <div class="detail-value" id="detail-notes"></div>
+      </div>
+
+      <div class="detail-section" id="detail-requirements-section">
+        <div class="detail-label">Requirements</div>
+        <div class="detail-value" id="detail-requirements"></div>
+      </div>
+
+      <div class="detail-section" id="detail-tech-section">
+        <div class="detail-label">Tech Stack</div>
+        <div class="detail-value" id="detail-tech"></div>
+      </div>
+
+      <div class="detail-section" id="detail-benefits-section">
+        <div class="detail-label">Benefits</div>
+        <div class="detail-value" id="detail-benefits"></div>
+      </div>
+
+      <div class="detail-section" id="detail-jd-section">
+        <div class="detail-label">Job Description</div>
+        <div class="detail-value" id="detail-jd" style="max-height:200px;overflow-y:auto;background:#f5f7fa;padding:0.75rem;border-radius:8px;font-size:0.82rem;border:1px solid #DADADA;"></div>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btnSubmit" id="detailEditBtn">Edit</button>
+        <button class="btnCancel" id="closeDetailDialog">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="confirmDialog">
+      <h2>Delete Application</h2>
+      <p>Are you sure? This cannot be undone.</p>
+      <form method="dialog">
+        <div class="form-actions">
+          <button class="btnCancel" value="cancel">Cancel</button>
+          <button class="btnSubmit" style="background:#EA5B25;" value="confirm">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
     <script>
-      const btn = document.querySelector(".addTaskBtn");
-      const form = document.getElementById("taskForm");
-      const dialog = document.getElementById("taskDialog");
-      const dialogTitle = document.getElementById("dialogTitle");
-      const submitBtn = form.querySelector('button[type="submit"]');
+      const dialog = document.getElementById("appDialog");
+      const detailDialog = document.getElementById("detailDialog");
       const confirmDialog = document.getElementById("confirmDialog");
 
-      const searchInput = document.getElementById("searchInput");
-      const filterStatus = document.getElementById("filterStatus");
-      const filterPriority = document.getElementById("filterPriority");
+      document.getElementById("closeDetailDialog").addEventListener("click", () => detailDialog.close());
+
+      function showDetail(job) {
+        document.getElementById("detail-company").textContent = job.company;
+        document.getElementById("detail-role").textContent = job.role;
+        const statusEl = document.getElementById("detail-status");
+        statusEl.textContent = job.status;
+        statusEl.className = `badge ${job.status}`;
+        document.getElementById("detail-location").textContent = job.location || "—";
+        document.getElementById("detail-salary").textContent = job.salary || "—";
+        document.getElementById("detail-source").textContent = job.source || "—";
+        document.getElementById("detail-contact").textContent = job.contact || "—";
+
+        const setSection = (sectionId, valueId, value) => {
+          document.getElementById(sectionId).style.display = value ? "" : "none";
+          document.getElementById(valueId).textContent = value || "";
+        };
+        setSection("detail-notes-section", "detail-notes", job.notes);
+        setSection("detail-requirements-section", "detail-requirements", job.requirements);
+        setSection("detail-tech-section", "detail-tech", job.tech_stack);
+        setSection("detail-benefits-section", "detail-benefits", job.benefits);
+        setSection("detail-jd-section", "detail-jd", job.jd_raw);
+
+        document.getElementById("detailEditBtn").onclick = () => {
+          detailDialog.close();
+          triggerEdit(job);
+        };
+        detailDialog.showModal();
+      }
+
+      function triggerEdit(job) {
+        form.company.value = job.company;
+        form.role.value = job.role;
+        form.location.value = job.location;
+        form.status.value = job.status;
+        form.salary.value = job.salary || "";
+        form.notes.value = job.notes || "";
+        form.jd_raw.value = job.jd_raw || "";
+        form.requirements.value = job.requirements || "";
+        form.tech_stack.value = job.tech_stack || "";
+        form.benefits.value = job.benefits || "";
+        form.source.value = job.source || "";
+        form.contact.value = job.contact || "";
+        formMode = "edit";
+        editingId = job.id;
+        dialogTitle.textContent = "Edit Application";
+        submitBtn.textContent = "Save";
+        document.querySelector(".form-tab[data-tab='manual']").click();
+        dialog.showModal();
+      }
+      const form = document.getElementById("appForm");
+      const dialogTitle = document.getElementById("dialogTitle");
+      const submitBtn = document.getElementById("submitBtn");
 
       let formMode = "create";
-      let editingTask = null;
+      let editingId = null;
       let pendingDeleteId = null;
-      let pendingDeleteNote = null;
+      let pendingDeleteCard = null;
 
-      // filter notes - search
-      async function filterNote() {
-        // server-side
-        const params = new URLSearchParams({
-          query: searchInput.value,
-          status: filterStatus.value,
-          priority: filterPriority.value,
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          const filter = tab.dataset.filter;
+          document.querySelectorAll(".card").forEach(card => {
+            card.style.display = filter === "all" || card.dataset.status === filter ? "" : "none";
+          });
         });
-        const res = await fetch(`/tasks/?${params}`);
-        const tasks = await res.json();
-        renderBoard(tasks);
+      });
 
-        // client-side
-        // const query = searchInput.value.toLowerCase();
-        // const statusFilter = filterStatus.value;
-        // const priorityFilter = filterPriority.value;
+      // Form tabs
+      document.querySelectorAll(".form-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".form-tab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(`panel-${tab.dataset.tab}`).classList.add("active");
+        });
+      });
 
-        // document.querySelectorAll(".sticky").forEach((note) => {
-        //   const matchesText = note.textContent.toLowerCase().includes(query);
-        //   const matchesStatus =
-        //     !statusFilter || note.dataset.status === statusFilter;
-        //   const matchesPriority =
-        //     !priorityFilter || note.dataset.priority === priorityFilter;
+      // Parse JD
+      document.getElementById("parseBtn").addEventListener("click", async () => {
+        const jdText = form.jd_raw.value.trim();
+        if (!jdText) return;
+        const btn = document.getElementById("parseBtn");
+        btn.textContent = "Parsing...";
+        btn.disabled = true;
+        try {
+          const res = await fetch("/applications/parse-jd", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jd_text: jdText }),
+          });
+          const parsed = await res.json();
+          if (parsed.company)      form.company.value      = parsed.company;
+          if (parsed.role)         form.role.value         = parsed.role;
+          if (parsed.location)     form.location.value     = parsed.location;
+          if (parsed.salary)       form.salary.value       = parsed.salary;
+          if (parsed.notes)        form.notes.value        = parsed.notes;
+          if (parsed.requirements) form.requirements.value = parsed.requirements;
+          if (parsed.tech_stack)   form.tech_stack.value   = parsed.tech_stack;
+          if (parsed.benefits)     form.benefits.value     = parsed.benefits;
+          // switch to manual tab to show results
+          document.querySelector(".form-tab[data-tab='manual']").click();
+        } catch (e) {
+          alert("Parsing failed. Try again.");
+        } finally {
+          btn.textContent = "Parse with AI";
+          btn.disabled = false;
+        }
+      });
 
-        //   note.style.display =
-        //     matchesText && matchesStatus && matchesPriority ? "" : "none";
-        //   // <option value="high">High</option>
-        // });
-      }
+      document.getElementById("openAddDialog").addEventListener("click", () => {
+        formMode = "create";
+        editingId = null;
+        dialogTitle.textContent = "New Application";
+        submitBtn.textContent = "Add";
+        form.reset();
+        document.querySelector(".form-tab[data-tab='manual']").click();
+        dialog.showModal();
+      });
 
-      function renderBoard(tasks) {
-        const board = document.querySelector(".board");
-        board.innerHTML = Object.values(tasks)
-          .map(
-            (task) => `
-           <div class="sticky ${task.pinned ? "pinned" : ""}"
-           data-task-id="${task.id}"
-           data-status="${task.status}"
-           data-priority="${task.priority}">
-        <h2>${task.title}</h2>
-        <p>${task.description}</p>
-        <span class="badge ${task.status}">${task.status}</span>
-        <span class="badge priority-${task.priority}">${task.priority}</span>
-         <div class="tags">
-        ${task.tags.map((t) => `<span class="tag">#${t}</span>`).join("")}
-        </div>
-        <div class="note-actions">
-          <button class="btnPin">${task.pinned ? "Unpin" : "Pin"}</button>
-          <button class="btnEdit">Edit</button>
-          <button class="btnDelete">Delete</button>
-        </div>
-      </div>
-        `,
-          )
-          .join("");
-      }
+      document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
 
-      searchInput.addEventListener("input", filterNote);
-      filterStatus.addEventListener("change", filterNote);
-      filterPriority.addEventListener("change", filterNote);
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".card-dropdown.open").forEach(d => d.classList.remove("open"));
+      });
+
+      document.getElementById("board").addEventListener("click", async (e) => {
+        // 3-dot menu button
+        if (e.target.matches(".card-menu-btn")) {
+          e.stopPropagation();
+          const dropdown = e.target.nextElementSibling;
+          document.querySelectorAll(".card-dropdown.open").forEach(d => {
+            if (d !== dropdown) d.classList.remove("open");
+          });
+          dropdown.classList.toggle("open");
+          return;
+        }
+
+        // clicks inside dropdown — stop propagation, let button handlers run below
+        if (e.target.closest(".card-dropdown")) {
+          e.stopPropagation();
+        }
+
+        const card = e.target.closest(".card");
+        if (!card) return;
+        const id = card.dataset.id;
+
+        if (e.target.matches(".btnDelete")) {
+          pendingDeleteId = id;
+          pendingDeleteCard = card;
+          confirmDialog.showModal();
+          return;
+        }
+
+        const res = await fetch(`/applications/${id}`);
+        const job = await res.json();
+
+        if (e.target.matches(".btnEdit")) {
+          triggerEdit(job);
+          return;
+        }
+
+        // only open detail if click was on the card body, not menu area
+        if (!e.target.closest(".card-menu")) {
+          showDetail(job);
+        }
+      });
 
       confirmDialog.addEventListener("close", async () => {
         if (confirmDialog.returnValue === "confirm") {
-          await fetch(`/task/${pendingDeleteId}`, { method: "DELETE" });
-          pendingDeleteNote.remove();
+          await fetch(`/applications/${pendingDeleteId}`, { method: "DELETE" });
+          pendingDeleteCard.remove();
         }
       });
 
-      btn.addEventListener("click", () => {
-        // form.hidden = !form.hidden;
-        formMode = "create";
-        editingTask = null;
-        dialogTitle.textContent = "New Task";
-        submitBtn.textContent = "Add";
-        form.reset();
-        dialog.showModal();
-      });
-      // close button
-      document
-        .getElementById("closeBtn")
-        .addEventListener("click", () => dialog.close());
-
-      // event delegation — one listener handles all three buttons
-      document.querySelector(".board").addEventListener("click", async (e) => {
-        const note = e.target.closest(".sticky");
-        if (!note) return;
-        const taskId = note.dataset.taskId;
-
-        if (e.target.matches(".btnDelete")) {
-          // await fetch(`/task/${taskId}`, { method: "DELETE" });
-          // note.remove();
-          pendingDeleteId = taskId;
-          pendingDeleteNote = note;
-          confirmDialog.showModal();
-        }
-
-        if (e.target.matches(".btnEdit")) {
-          const res = await fetch(`/task/${taskId}`);
-          editingTask = await res.json();
-
-          form.title.value = editingTask.title;
-          form.description.value = editingTask.description;
-          form.status.value = editingTask.status;
-          form.priority.value = editingTask.priority;
-          form.tags.value = editingTask.tags.join(", ");
-
-          formMode = "edit";
-          dialogTitle.textContent = "Edit Task";
-          submitBtn.textContent = "Save";
-          dialog.showModal();
-        }
-
-        if (e.target.matches(".btnPin")) {
-          const res = await fetch(`/task/${taskId}`);
-          const task = await res.json();
-          const updated = { ...task, pinned: !task.pinned };
-
-          await fetch(`/task/${taskId}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(updated),
-          });
-
-          note.classList.toggle("pinned");
-          e.target.textContent = updated.pinned ? "Unpin" : "Pin";
-        }
-      });
-
-      // submit — handles both create and edit
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-
-        const formData = {
-          title: form.title.value,
-          description: form.description.value,
+        const data = {
+          company: form.company.value,
+          role: form.role.value,
+          location: form.location.value,
           status: form.status.value,
-          priority: form.priority.value,
-          tags: form.tags.value
-            .split(",")
-            .map((t) => t.trim())
-            .filter((t) => t),
+          salary: form.salary.value || null,
+          notes: form.notes.value || null,
+          jd_raw: form.jd_raw.value || null,
+          requirements: form.requirements.value || null,
+          tech_stack: form.tech_stack.value || null,
+          benefits: form.benefits.value || null,
+          source: form.source.value || null,
+          contact: form.contact.value || null,
         };
 
         if (formMode === "create") {
-          const taskId = Date.now();
-          await fetch(`/task/${taskId}`, {
+          await fetch("/applications", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(formData),
+            body: JSON.stringify(data),
           });
         } else {
-          const updatedTask = { ...editingTask, ...formData };
-          await fetch(`/task/${editingTask.id}`, {
+          await fetch(`/applications/${editingId}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(updatedTask),
+            body: JSON.stringify(data),
           });
         }
 
         dialog.close();
-        form.reset();
         window.location.reload();
       });
     </script>
