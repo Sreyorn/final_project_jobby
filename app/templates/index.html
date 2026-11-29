@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Job Tracker</title>
+    <title>Jobby</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
 
       ::-webkit-scrollbar { width: 6px; }
-      ::-webkit-scrollbar-track { background: #0f1117; }
-      ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 999px; }
-      ::-webkit-scrollbar-thumb:hover { background: #4a5568; }
+      ::-webkit-scrollbar-track { background: #f5f7fa; }
+      ::-webkit-scrollbar-thumb { background: #DADADA; border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #8AC6D6; }
 
       body {
-        background: #0f1117;
+        background: #f5f7fa;
         font-family: "Inter", sans-serif;
-        color: #e2e8f0;
+        color: #000000;
         display: flex;
         min-height: 100vh;
       }
@@ -24,8 +24,8 @@
       /* Sidebar */
       .sidebar {
         width: 220px;
-        background: #161b27;
-        border-right: 1px solid #1e2535;
+        background: #58ADC5;
+        border-right: none;
         padding: 1.5rem 1rem;
         display: flex;
         flex-direction: column;
@@ -41,8 +41,8 @@
         color: #fff;
       }
       .logo-icon {
-        background: #b5f03d;
-        color: #000;
+        background: #EA5B25;
+        color: #fff;
         width: 28px;
         height: 28px;
         border-radius: 7px;
@@ -55,7 +55,7 @@
       .nav-label {
         font-size: 0.7rem;
         font-weight: 600;
-        color: #4a5568;
+        color: rgba(255,255,255,0.65);
         text-transform: uppercase;
         letter-spacing: 0.08em;
         padding: 0 0.5rem;
@@ -67,24 +67,24 @@
         padding: 0.55rem 0.75rem;
         border-radius: 8px;
         font-size: 0.85rem;
-        color: #94a3b8;
+        color: rgba(255,255,255,0.8);
         cursor: pointer;
         transition: all 0.15s;
       }
       .nav-item.active, .nav-item:hover {
-        background: #1e2535;
+        background: rgba(255,255,255,0.2);
         color: #fff;
       }
-      .nav-item.active { color: #b5f03d; }
+      .nav-item.active { color: #fff; }
       .nav-dot {
         width: 6px; height: 6px;
         border-radius: 50%;
-        background: #b5f03d;
+        background: #EA5B25;
         margin-left: auto;
       }
 
       .sidebar-stats {
-        background: #1e2535;
+        background: rgba(255,255,255,0.2);
         border-radius: 10px;
         padding: 1rem;
         display: flex;
@@ -96,7 +96,7 @@
         justify-content: space-between;
         font-size: 0.8rem;
       }
-      .stat-row span:first-child { color: #94a3b8; }
+      .stat-row span:first-child { color: rgba(255,255,255,0.75); }
       .stat-row span:last-child { font-weight: 600; color: #fff; }
 
       /* Main content */
@@ -114,12 +114,12 @@
       .main-header h1 {
         font-size: 1.4rem;
         font-weight: 700;
-        color: #fff;
+        color: #000000;
       }
-      .main-header p { font-size: 0.85rem; color: #64748b; margin-top: 0.2rem; }
+      .main-header p { font-size: 0.85rem; color: #5D5D5D; margin-top: 0.2rem; }
       .addBtn {
-        background: #b5f03d;
-        color: #000;
+        background: #58ADC5;
+        color: #fff;
         border: none;
         padding: 0.6rem 1.25rem;
         border-radius: 9px;
@@ -129,7 +129,7 @@
         cursor: pointer;
         transition: background 0.15s;
       }
-      .addBtn:hover { background: #9fd934; }
+      .addBtn:hover { background: #8AC6D6; }
 
       .status-tabs {
         display: flex;
@@ -142,16 +142,16 @@
         font-size: 0.8rem;
         font-weight: 500;
         cursor: pointer;
-        border: 1px solid #1e2535;
+        border: 1px solid #DADADA;
         background: transparent;
-        color: #64748b;
+        color: #5D5D5D;
         transition: all 0.15s;
         font-family: "Inter", sans-serif;
       }
       .tab.active, .tab:hover {
-        background: #1e2535;
-        color: #fff;
-        border-color: #2d3748;
+        background: #CDE6EE;
+        color: #000000;
+        border-color: #8AC6D6;
       }
 
       .board {
@@ -160,8 +160,8 @@
         gap: 1.25rem;
       }
       .card {
-        background: #161b27;
-        border: 1px solid #1e2535;
+        background: #FFFFFF;
+        border: 1px solid #DADADA;
         border-radius: 14px;
         padding: 1.25rem;
         display: flex;
@@ -169,19 +169,19 @@
         gap: 0.6rem;
         transition: border-color 0.15s;
       }
-      .card:hover { border-color: #2d3748; }
+      .card:hover { border-color: #8AC6D6; }
       .card-top {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
       }
-      .card h2 { font-size: 0.95rem; font-weight: 600; color: #fff; }
-      .card .role { font-size: 0.82rem; color: #94a3b8; }
-      .card .location { font-size: 0.78rem; color: #4a5568; }
-      .card .salary { font-size: 0.78rem; color: #b5f03d; font-weight: 500; }
+      .card h2 { font-size: 0.95rem; font-weight: 600; color: #000000; }
+      .card .role { font-size: 0.82rem; color: #5D5D5D; }
+      .card .location { font-size: 0.78rem; color: #5D5D5D; }
+      .card .salary { font-size: 0.78rem; color: #58ADC5; font-weight: 500; }
       .card .notes {
         font-size: 0.78rem;
-        color: #64748b;
+        color: #5D5D5D;
         line-height: 1.4;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -196,10 +196,10 @@
         font-size: 0.72rem;
         font-weight: 600;
       }
-      .applied     { background: rgba(59,130,246,0.15); color: #60a5fa; }
-      .interviewed { background: rgba(234,179,8,0.15);  color: #facc15; }
-      .offered     { background: rgba(181,240,61,0.15);  color: #b5f03d; }
-      .rejected    { background: rgba(239,68,68,0.15);  color: #f87171; }
+      .applied     { background: #CDE6EE; color: #58ADC5; }
+      .interviewed { background: #DADADA; color: #5D5D5D; }
+      .offered     { background: #CDE6EE; color: #58ADC5; }
+      .rejected    { background: #F9CEBE; color: #EA5B25; }
 
       .card-menu {
         position: relative;
@@ -207,26 +207,26 @@
       .card-menu-btn {
         background: none;
         border: none;
-        color: #4a5568;
+        color: #5D5D5D;
         cursor: pointer;
         font-size: 1.1rem;
         padding: 0.1rem 0.4rem;
         border-radius: 6px;
         line-height: 1;
       }
-      .card-menu-btn:hover { background: #1e2535; color: #fff; }
+      .card-menu-btn:hover { background: #CDE6EE; color: #000000; }
       .card-dropdown {
         display: none;
         position: absolute;
         top: 100%;
         right: 0;
-        background: #1e2535;
-        border: 1px solid #2d3748;
+        background: #FFFFFF;
+        border: 1px solid #DADADA;
         border-radius: 8px;
         overflow: hidden;
         z-index: 10;
         min-width: 120px;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
       }
       .card-dropdown.open { display: block; }
       .card-dropdown button {
@@ -238,12 +238,12 @@
         text-align: left;
         font-family: "Inter", sans-serif;
         font-size: 0.82rem;
-        color: #94a3b8;
+        color: #5D5D5D;
         cursor: pointer;
       }
-      .card-dropdown button:hover { background: #2d3748; color: #fff; }
-      .card-dropdown .btnDelete { color: #f87171; }
-      .card-dropdown .btnDelete:hover { background: rgba(239,68,68,0.15); }
+      .card-dropdown button:hover { background: #CDE6EE; color: #000000; }
+      .card-dropdown .btnDelete { color: #EA5B25; }
+      .card-dropdown .btnDelete:hover { background: #F9CEBE; }
 
       dialog {
         border: none;
@@ -251,17 +251,17 @@
         padding: 1.75rem;
         width: 460px;
         max-width: 95vw;
-        background: #161b27;
-        color: #e2e8f0;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        background: #FFFFFF;
+        color: #000000;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         margin: 0;
       }
-      dialog::backdrop { background: rgba(0,0,0,0.7); }
-      dialog h2 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem; }
+      dialog::backdrop { background: rgba(0,0,0,0.5); }
+      dialog h2 { font-size: 1.1rem; font-weight: 700; color: #000000; margin-bottom: 1.25rem; }
 
       .form-group {
         display: flex;
@@ -272,7 +272,7 @@
       .form-group label {
         font-size: 0.72rem;
         font-weight: 600;
-        color: #64748b;
+        color: #5D5D5D;
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
@@ -280,14 +280,14 @@
       .form-group select,
       .form-group textarea {
         padding: 0.55rem 0.75rem;
-        border: 1px solid #1e2535;
+        border: 1px solid #DADADA;
         border-radius: 8px;
         font-family: "Inter", sans-serif;
         font-size: 0.88rem;
-        background: #0f1117;
-        color: #e2e8f0;
+        background: #FFFFFF;
+        color: #000000;
       }
-      .form-group select option { background: #161b27; }
+      .form-group select option { background: #FFFFFF; }
       .form-group textarea { resize: vertical; min-height: 70px; }
       .form-group textarea.jd-area { min-height: 120px; }
 
@@ -295,13 +295,13 @@
         display: flex;
         gap: 0;
         margin-bottom: 1.25rem;
-        border-bottom: 1px solid #1e2535;
+        border-bottom: 1px solid #DADADA;
       }
       .form-tab {
         padding: 0.5rem 1rem;
         font-size: 0.82rem;
         font-weight: 500;
-        color: #64748b;
+        color: #5D5D5D;
         cursor: pointer;
         border: none;
         background: none;
@@ -309,13 +309,13 @@
         border-bottom: 2px solid transparent;
         margin-bottom: -1px;
       }
-      .form-tab.active { color: #b5f03d; border-bottom-color: #b5f03d; }
+      .form-tab.active { color: #58ADC5; border-bottom-color: #58ADC5; }
       .tab-panel { display: none; }
       .tab-panel.active { display: block; }
       .parseBtn {
-        background: #1e2535;
-        color: #b5f03d;
-        border: 1px solid #b5f03d;
+        background: #CDE6EE;
+        color: #58ADC5;
+        border: 1px solid #58ADC5;
         padding: 0.5rem 1rem;
         border-radius: 8px;
         font-family: "Inter", sans-serif;
@@ -325,24 +325,24 @@
         width: 100%;
         margin-top: 0.75rem;
       }
-      .parseBtn:hover { background: rgba(181,240,61,0.1); }
+      .parseBtn:hover { background: #8AC6D6; color: #fff; }
       .parseBtn:disabled { opacity: 0.5; cursor: not-allowed; }
 
       .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
       .btnCancel {
-        background: #1e2535;
+        background: #DADADA;
         border: none;
         padding: 0.6rem 1.2rem;
         border-radius: 8px;
         cursor: pointer;
         font-family: "Inter", sans-serif;
         font-size: 0.85rem;
-        color: #94a3b8;
+        color: #5D5D5D;
       }
-      .btnCancel:hover { background: #2d3748; color: #fff; }
+      .btnCancel:hover { background: #c4c4c4; color: #000000; }
       .btnSubmit {
-        background: #b5f03d;
-        color: #000;
+        background: #58ADC5;
+        color: #fff;
         border: none;
         padding: 0.6rem 1.4rem;
         border-radius: 8px;
@@ -351,11 +351,11 @@
         font-size: 0.85rem;
         font-weight: 600;
       }
-      .btnSubmit:hover { background: #9fd934; }
+      .btnSubmit:hover { background: #8AC6D6; }
 
       #confirmDialog { width: 320px; }
-      #confirmDialog p { margin-bottom: 1.25rem; color: #94a3b8; font-size: 0.9rem; }
-      .empty { text-align: center; color: #4a5568; margin-top: 4rem; font-size: 1rem; }
+      #confirmDialog p { margin-bottom: 1.25rem; color: #5D5D5D; font-size: 0.9rem; }
+      .empty { text-align: center; color: #5D5D5D; margin-top: 4rem; font-size: 1rem; }
 
       /* Detail dialog */
       #detailDialog { width: 580px; max-height: 85vh; overflow-y: auto; }
@@ -365,22 +365,22 @@
         align-items: flex-start;
         margin-bottom: 1.5rem;
       }
-      .detail-header h2 { font-size: 1.3rem; font-weight: 700; color: #fff; }
-      .detail-header .role { font-size: 0.9rem; color: #94a3b8; margin-top: 0.2rem; }
+      .detail-header h2 { font-size: 1.3rem; font-weight: 700; color: #000000; }
+      .detail-header .role { font-size: 0.9rem; color: #5D5D5D; margin-top: 0.2rem; }
       .detail-section {
         margin-bottom: 1.25rem;
       }
       .detail-label {
         font-size: 0.7rem;
         font-weight: 600;
-        color: #4a5568;
+        color: #5D5D5D;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         margin-bottom: 0.4rem;
       }
       .detail-value {
         font-size: 0.88rem;
-        color: #cbd5e1;
+        color: #000000;
         line-height: 1.6;
         white-space: pre-wrap;
       }
@@ -392,7 +392,7 @@
       }
       .detail-divider {
         border: none;
-        border-top: 1px solid #1e2535;
+        border-top: 1px solid #DADADA;
         margin: 1.25rem 0;
       }
       .detail-actions {
@@ -406,8 +406,8 @@
   <body>
     <aside class="sidebar">
       <div class="logo">
-        <div class="logo-icon">JT</div>
-        JobTrack
+        <div class="logo-icon">JB</div>
+        Jobby
       </div>
       <div class="sidebar-stats">
         <div class="nav-label" style="margin-bottom:0.25rem">Overview</div>
@@ -594,7 +594,7 @@
 
       <div class="detail-section" id="detail-jd-section">
         <div class="detail-label">Job Description</div>
-        <div class="detail-value" id="detail-jd" style="max-height:200px;overflow-y:auto;background:#0f1117;padding:0.75rem;border-radius:8px;font-size:0.82rem;"></div>
+        <div class="detail-value" id="detail-jd" style="max-height:200px;overflow-y:auto;background:#f5f7fa;padding:0.75rem;border-radius:8px;font-size:0.82rem;border:1px solid #DADADA;"></div>
       </div>
 
       <div class="detail-actions">
@@ -609,7 +609,7 @@
       <form method="dialog">
         <div class="form-actions">
           <button class="btnCancel" value="cancel">Cancel</button>
-          <button class="btnSubmit" style="background:#ef4444;" value="confirm">Delete</button>
+          <button class="btnSubmit" style="background:#EA5B25;" value="confirm">Delete</button>
         </div>
       </form>
     </dialog>
