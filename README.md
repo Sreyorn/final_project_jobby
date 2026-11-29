@@ -1,6 +1,6 @@
 # Jobby — Job Application Tracker
 
-A full-stack web app to track your job applications, built with FastAPI and PostgreSQL.
+A web app to track job applications, built with FastAPI and PostgreSQL. Users can manually enter the details of a job description or  put in just the raw job description and parse it using Claude code via subprocess in the terminal. AI will turn this raw JD into a nicely formatted job application. 
 
 ---
 
@@ -36,6 +36,7 @@ docker compose up --build
 
 Then open: [http://localhost:8000/ui](http://localhost:8000/ui)
 
+> **Note:** The AI job description parser uses the Claude CLI via subprocess and requires the Claude CLI to be installed and logged in on the host machine. This feature does not work when running via Docker. All other features (CRUD, filtering, detail view) work fully in Docker.
 
 ---
 
@@ -69,3 +70,13 @@ tests/
 | DELETE | `/applications/{id}` | Delete an application |
 | POST | `/applications/parse-jd` | Parse a job description with AI |
 | GET | `/ui` | Web interface |
+
+
+
+## AI Assistance
+
+Parts of this project were assisted by Claude in the following areas:
+- Frontend UI (`app/templates/index.html`) — layout, styling, and JavaScript were generated with AI assistance
+- Backend concepts — SQLAlchemy sessions and Docker were explained and taught through AI
+- Debugging — errors such as enum serialization, route ordering, and Docker timing issues were diagnosed with AI assistance
+
